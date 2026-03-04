@@ -54,12 +54,9 @@ class CameraViewController: UIViewController, DBRestClientDelegate {
     }
     
     @IBAction func rewindFromSegue(segue:UIStoryboardSegue) {
-        println("User aborted sending a photo")
     }
     
     @IBAction func sendPhoto(segue:UIStoryboardSegue) {
-        println("Sending photo")
-        
         let (fileName, snapFileName) = CameraViewController.getSnapFileName()
         let friendsViewController = segue.sourceViewController as FriendsViewController
         
@@ -67,12 +64,8 @@ class CameraViewController: UIViewController, DBRestClientDelegate {
         var uploadFile = PFFile(name: fileName, contentsAtPath: snapFileName)
         uploadFile.saveInBackgroundWithBlock { (success:Bool, _) in
             if success {
-                println("Photo uploaded")
-                
-                
                 // Send to friends
                 let friends = friendsViewController.getTargetFriends()
-                println("About to send photo to \(countElements(friends)) friends")
                 
                 for friend in friends {
                     var msg = ChatPicture()
@@ -113,8 +106,6 @@ class CameraViewController: UIViewController, DBRestClientDelegate {
         let videoCapture = AVCaptureDeviceInput(device: captureDevice, error: &err)
         
         if err != nil {
-            // Fail silently.  Do better in the real world.
-            println("Capture session could not start: \(err?.description)")
             return
         }
         
@@ -249,16 +240,13 @@ class CameraViewController: UIViewController, DBRestClientDelegate {
     }
     
     func restClient(client: DBRestClient!, uploadedFile destPath: String!, from srcPath: String!, metadata: DBMetadata!) {
-        println("File uploaded successfully to path: \(metadata.path)")
         dbRestClient!.loadSharableLinkForFile(metadata.path, shortUrl: true)
     }
     
     func restClient(client: DBRestClient!, movePathFailedWithError error: NSError!) {
-        println("File upload failed with error: \(error)")
     }
     
     func restClient(restClient: DBRestClient!, loadedSharableLink link: String!, forFile path: String!) {
-        println("Shareable link: \(link)")
         if SLComposeViewController.isAvailableForServiceType(SLServiceTypeTwitter) {
             var tweetSheet = SLComposeViewController(forServiceType: SLServiceTypeTwitter)
             tweetSheet.setInitialText("ElevenChat is awesome! \(link)")
@@ -267,7 +255,6 @@ class CameraViewController: UIViewController, DBRestClientDelegate {
     }
     
     func restClient(restClient: DBRestClient!, loadSharableLinkFailedWithError error: NSError!) {
-        println("Could not get shareable link")
     }
     
     func compressImage(image:UIImage) -> NSData {

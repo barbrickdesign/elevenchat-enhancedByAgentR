@@ -12,7 +12,6 @@ class ColorViewController : UIViewController {
 
     override func viewWillAppear(animated: Bool) {
         super.viewWillAppear(animated)
-        println(self.title)
     }
 }
 

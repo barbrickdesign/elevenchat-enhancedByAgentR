@@ -25,13 +25,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         // set up parse for testing
         Parse.setApplicationId("biYrAsTEvW7bnVjcruzax7Nqqb8la2oD5GzoEyG2", clientKey: "JhRbQfHK90qVbefxPPsjuKltt3rD3bjwF5MOpkAp")
         
-        // elevenfifty for realzies
-//        Parse.setApplicationId("T1cb1yFelU8TAZYqHFk1JMBc0hunnb4ePOOJuSb5", clientKey: "ssdWbqBmUXhIOmvxi6lZnJfnGfIXnPea5sK2ic2Z")
-        
-//        var testObject = PFObject(className: "TestObject")
-//        testObject["foo"] = "bar"
-//        testObject.saveInBackground()
-        
         return true
     }
     
@@ -39,9 +32,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         // handle dropbox urls
         if DBSession.sharedSession().handleOpenURL(url) {
-            if DBSession.sharedSession().isLinked() {
-                println("Dropbox be linked!!!!")
-            }
             return true
         }
         return false
