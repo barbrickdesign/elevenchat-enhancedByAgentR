@@ -6,9 +6,6 @@
 //  Copyright (c) 2014 Cameron Dershem. All rights reserved.
 //
 
-// add this to your shiznit
-// http://pastebin.com/DXQkX70g
-
 import Foundation
 
 class FriendsViewController : PFQueryTableViewController, UISearchBarDelegate {
@@ -33,7 +30,6 @@ class FriendsViewController : PFQueryTableViewController, UISearchBarDelegate {
         
         // fixes annoying UI bug
         self.tableView.contentInset = UIEdgeInsetsMake(20.0, 0.0, 0.0, 0.0)
-        println("MODE: \(selectFriendMode)")
     }
     
     // MARK: tableView
@@ -69,42 +65,28 @@ class FriendsViewController : PFQueryTableViewController, UISearchBarDelegate {
     override func tableView(tableView: UITableView!, cellForRowAtIndexPath indexPath: NSIndexPath!, object: PFObject!) -> PFTableViewCell! {
         
         var cellIdentifier = selectFriendMode ? "FriendCell" : "PFTableViewCell"
-//        var cellIdentifier = selectFriendMode ? "PFTableViewCell" : "FriendCell"
-//        var cellIdentifier = "FriendCell"
-        println("cellID is \(cellIdentifier)")
         
         var cell = tableView.dequeueReusableCellWithIdentifier(cellIdentifier) as PFTableViewCell?
         
         if cell == nil {
-            println("cell is \(cell)")
             cell = PFTableViewCell(style: UITableViewCellStyle.Default, reuseIdentifier: cellIdentifier)
-        } else {
-            println("cell is not nil and is \(cell)")
         }
-        println("cell after if nil \(cell)")
         
         if object is Friendship {
-            println("Object is Friendship")
             var friends = object as Friendship
             
             if cell is FriendCell {
-                println("cell is FriendCell")
                 var friendCell = cell as? FriendCell
                 friendCell?.setupCell(friends)
             } else {
-                println("cell is not FriendCell")
                 cell?.textLabel?.text = friends.theFriend?.username
             }
         } else if object is ChatUser {
-            println("Object is ChatUser")
             var user = object as ChatUser
             
             cell?.textLabel?.text = user.username
-        } else {
-            println("object is something?")
         }
         
-        println("end of func. cell is \(cell)")
         return cell
     }
     
@@ -121,7 +103,6 @@ class FriendsViewController : PFQueryTableViewController, UISearchBarDelegate {
     }
     
     
-    // http://pastebin.com/NdYvPSsY <-------- does this with erros.
     override func tableView(tableView: UITableView, didSelectRowAtIndexPath indexPath: NSIndexPath) {
         // get the object
         var selectedObject = self.objectAtIndexPath(indexPath)
@@ -135,21 +116,15 @@ class FriendsViewController : PFQueryTableViewController, UISearchBarDelegate {
     
     // MARK: Add friend
     func addFriend(friend:ChatUser) {
-//        var areFriends = PFQuery(className: self.parseClassName)
         var areFriends = Friendship.query()
         areFriends.whereKey("currentUser", equalTo: ChatUser.currentUser())
         areFriends.whereKey("theFriend", equalTo: friend)
         areFriends.countObjectsInBackgroundWithBlock { (count, _) -> Void in
-            if count > 0 {
-                // already friends
-                println("Not adding, already friends.")
-            } else {
-                // add friend
+            if count == 0 {
                 var bff = Friendship()
                 bff.currentUser = ChatUser.currentUser()
                 bff.theFriend = friend
                 bff.saveInBackground()
-                println("adding \(bff.currentUser!.username) -> \(bff.theFriend!.username)")
             }
         }
     }
@@ -195,14 +170,7 @@ class FriendsViewController : PFQueryTableViewController, UISearchBarDelegate {
         searchBar.resignFirstResponder()
     }
     
-    
-    
-    
 }
-
-
-
-
 
 
 

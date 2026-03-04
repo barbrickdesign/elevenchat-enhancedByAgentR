@@ -20,8 +20,9 @@ class FriendCell : PFTableViewCell {
     }
     
     @IBAction func checkBoxTapped(button: UIButton) {
-        theFriendship!.selected = !theFriendship!.selected
-        var imageName = theFriendship!.selected ? "checkbox_checked" : "checkbox_unchecked"
+        guard let friendship = theFriendship else { return }
+        friendship.selected = !friendship.selected
+        let imageName = friendship.selected ? "checkbox_checked" : "checkbox_unchecked"
         checkBox.image = UIImage(named: imageName)
     }
 }

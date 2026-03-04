@@ -24,20 +24,16 @@ class RootViewController: UIPageViewController, UIPageViewControllerDataSource,
         // Reference all of the view controllers on the storyboard
         self.pinkViewController = self.storyboard?.instantiateViewControllerWithIdentifier("pinkViewController") as? PinkViewController
         self.pinkViewController.title = "Pink"
-        println("Pink!")
         
         self.cameraViewController = self.storyboard?.instantiateViewControllerWithIdentifier("cameraViewController") as? CameraViewController
         self.cameraViewController.title = "Camera"
-        println("Camera!")
             
         self.friendsViewController = self.storyboard?.instantiateViewControllerWithIdentifier("friendsViewController") as? FriendsViewController
         self.friendsViewController.title = "Friends"
-        println("Friends!")
         
         // Set starting view controllers
         var startingViewControllers : NSArray = [self.cameraViewController]
         self.setViewControllers(startingViewControllers, direction: .Forward, animated: false, completion: nil)
-        println("Captain Planet!")
     }
     
    override func viewDidAppear(animated: Bool) {
@@ -195,13 +191,10 @@ class RootViewController: UIPageViewController, UIPageViewControllerDataSource,
         return infoComplete
     }
     
-    
-    
-    
-    
-    
-    
-    
-    
+    // MARK: Logout
+    func logout() {
+        ChatUser.logOut()
+        self.checkAuth()
+    }
     
 }
